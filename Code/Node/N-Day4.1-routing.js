@@ -18,7 +18,7 @@ const menu = (`<div>
             
             </ul>
             </div>`)
-             
+            
     if(result.pathname==="/"){
          res.write(menu)
         res.write(`<h1>Home</h1>`);
@@ -37,13 +37,7 @@ const menu = (`<div>
             <h1>Go to Home Page</h1>
             <a href='/'>Home</a>
             `)
-            
     }
-
-   
-    
-
-
     res.end();
 });
 const PORT = 4000;
