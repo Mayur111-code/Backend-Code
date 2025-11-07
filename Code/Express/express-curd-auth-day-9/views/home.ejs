@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login • Instagram</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    body {
+      background-color: #fafafa;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .login-box {
+      max-width: 350px;
+      margin: 5vh auto;
+      padding: 40px 40px 20px;
+      background-color: #fff;
+      border: 1px solid #dbdbdb;
+      text-align: center;
+    }
+    .login-box img.logo {
+      width: 175px;
+      margin-bottom: 20px;
+    }
+    .form-control {
+      background-color: #fafafa;
+      border: 1px solid #dbdbdb;
+      font-size: 14px;
+    }
+    .btn-login {
+      background-color: #0095f6;
+      color: white;
+      font-weight: 600;
+    }
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 20px 0;
+    }
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid #dbdbdb;
+    }
+    .divider::before {
+      margin-right: .25em;
+    }
+    .divider::after {
+      margin-left: .25em;
+    }
+    .signup-box {
+      max-width: 350px;
+      margin: 10px auto;
+      padding: 20px;
+      background-color: #fff;
+      border: 1px solid #dbdbdb;
+      text-align: center;
+    }
+    .footer {
+      font-size: 12px;
+      color: #8e8e8e;
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-box">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Instagram_logo.svg/2560px-Instagram_logo.svg.png" alt="Instagram" class="logo"/>
+    <form action="/login" method="POST">
+      <div class="mb-2">
+        <input type="text" class="form-control" id="username" name="username" placeholder="Phone number, username, or email" required />
+      </div>
+      <div class="mb-2">
+        <input type="password" class="form-control" id="password" name="password" placeholder="Password" required />
+      </div>
+      <div class="d-grid mb-2">
+        <button type="submit" class="btn btn-login">Log In</button>
+      </div>
+      <div class="divider">OR</div>
+      <div class="mb-2">
+        <a href="#" class="text-decoration-none text-primary fw-semibold">Log in with Facebook</a>
+      </div>
+      <div>
+        <a href="#" class="text-decoration-none text-muted" style="font-size: 12px;">Forgot password?</a>
+      </div>
+    </form>
+  </div>
+
+  <div class="signup-box">
+    <p class="mb-0">Don't have an account? <a href="#" class="text-primary text-decoration-none fw-semibold">Sign up</a></p>
+  </div>
+
+  <div class="footer">
+    © 2025 Instagram Clone by Mayur
+  </div>
+
+</body>
+</html>

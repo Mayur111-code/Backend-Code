@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signup — Simple Form</title>
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Small custom styles to make the card centered and nicer */
+    body { background: #f4f7fb; }
+    .card { max-width: 520px; margin: 48px auto; border-radius: 12px; box-shadow: 0 8px 24px rgba(40,40,80,0.06); }
+    .avatar-preview { width: 96px; height: 96px; object-fit: cover; border-radius: 50%; border: 2px solid #e9eef6; }
+    .required::after { content: " *"; color: #d9534f; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="card p-4 mt-5">
+      <h4 class="card-title mb-3">Create an account</h4>
+      <p class="text-muted small">Enter details below to sign up.</p>
+
+      <form id="signupForm" action="/saveform" method="post" enctype="multipart/form-data">
+        <!-- Username -->
+        <div class="mb-3">
+          <label for="username" class="form-label required">Username</label>
+          <input type="text" class="form-control" id="username" name="username" placeholder="Enter username" required>
+          <div class="invalid-feedback">Please enter a username.</div>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+          <label for="userpass" class="form-label required">Password</label>
+          <div class="input-group">
+            <input type="password" class="form-control" id="userpass" name="userpass" placeholder="Choose a password" minlength="6" required>
+            <button class="btn btn-outline-secondary" type="button" id="togglePass">Show</button>
+            <div class="invalid-feedback">Password must be at least 6 characters.</div>
+          </div>
+        </div>
+
+        <!-- Profile (file upload) -->
+        <div class="mb-3">
+          <label for="profile" class="form-label">Profile picture</label>
+          <input class="form-control" type="file" id="profile" name="profile" accept="image/*">
+          <div class="form-text">Optional — JPG/PNG up to 2MB.</div>
+        </div>
+
+        <!-- Image preview -->
+        <div class="mb-3 d-flex align-items-center gap-3">
+          <img id="avatarPreview" class="avatar-preview" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96'><rect width='100%' height='100%' fill='%23e9eef6'/><text x='50%' y='52%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='20' fill='%239aa7c7'>User</text></svg>" alt="avatar preview">
+          <div>
+            <div class="fw-semibold">Preview</div>
+            <div class="text-muted small">Selected profile picture will appear here.</div>
+          </div>
+        </div>
+
+        <!-- Submit -->
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary">Sign up</button>
+        </div>
+      </form>
+
+      <hr class="my-3">
+      <div class="text-center small text-muted">Already have an account? <a href="#">Log in</a></div>
+    </div>
+  </main>
+
+  <script>
+    // Basic Bootstrap-like validation + preview and small UX helpers
+    (function () {
+      const form = document.getElementById('signupForm');
+      const profileInput = document.getElementById('profile');
+      const avatar = document.getElementById('avatarPreview');
+      const togglePass = document.getElementById('togglePass');
+      const passInput = document.getElementById('userpass');
+
+      // Toggle password visibility
+      togglePass.addEventListener('click', () => {
+        const isPassword = passInput.type === 'password';
+        passInput.type = isPassword ? 'text' : 'password';
+        togglePass.textContent = isPassword ? 'Hide' : 'Show';
+      });
+
+      // Preview selected image
+      profileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => { avatar.src = ev.target.result; };
+        reader.readAsDataURL(file);
+      });
+
+      // Form submit — client-side validation demonstration
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!form.checkValidity()) {
+          form.classList.add('was-validated');
+          return;
+        }
+
+        // Create a FormData object to illustrate what you'd send to server
+        const fd = new FormData(form);
+        const payload = {
+          username: fd.get('username'),
+          userpass: fd.get('userpass'),
+          // profile is a File object — we'll just show its name for demo
+          profileName: fd.get('profile') && fd.get('profile').name ? fd.get('profile').name : null,
+        };
+
+        // For demonstration: show success alert and log payload
+        alert('Signup submitted — check console for payload (demo).');
+        console.log('Signup payload (demo):', payload);
+
+        // Here you would send the form data to your server, e.g. using fetch:
+        // fetch('/signup', { method: 'POST', body: fd }) ...
+      });
+    })();
+  </script>
+
+  <!-- Bootstrap JS (optional) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

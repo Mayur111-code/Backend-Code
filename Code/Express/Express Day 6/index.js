@@ -13,6 +13,9 @@ const connection = require('./config/db');
 
 const products = require('./model/productSchema');
 
+
+const multer = require('multer')
+
 app.get('/', (req, res) => {
  res.render('form.ejs'); 
 });
@@ -44,19 +47,16 @@ app.post('/register', async (req, res) => {
 app.get('/productdata', async (req, res) => {
   //res.send("product data page")
 
+ 
+
   try {
     const result = await products.find();
     console.log(result);
 
-
-
-
 const obj = {data:result}
 
+    res.render("productdata.ejs", obj);
 
-
-
-    res.render("productdata.ejs", obj)
   } catch (error) {
     console.log(error);
     res.status(500).send("Internal server Error")
