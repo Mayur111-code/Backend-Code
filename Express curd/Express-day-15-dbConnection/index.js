@@ -69,6 +69,8 @@ app.post('/saveform', async (req, res) => {
     const data = new users (req.body)
     const result = await data.save()
     res.send(result)
+
+   
 })
 
 const HOST = '127.0.0.1';
